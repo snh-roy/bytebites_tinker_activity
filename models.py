@@ -31,8 +31,13 @@ class Menu:
         self.items = items if items else []
 
     def filter_by_category(self, category):
-        # Placeholder for filtering logic
-        return [item for item in self.items if item.category == category]
+        """Returns a list of items that match the specified category."""
+        return [item for item in self.items if item.category.lower() == category.lower()]
+
+    def sort_by_popularity(self, descending=True):
+        """Sorts the menu items by their popularity rating."""
+        self.items.sort(key=lambda x: x.popularity_rating, reverse=descending)
+        return self.items
 
 class Transaction:
     def __init__(self, selected_items=None):
@@ -40,6 +45,6 @@ class Transaction:
         self.total_cost = 0.0
 
     def compute_total(self):
-        # Placeholder for calculation logic
+        """Calculates and returns the total cost of all selected items."""
         self.total_cost = sum(item.price for item in self.selected_items)
-        return self.total_cost
+        return round(self.total_cost, 2)
